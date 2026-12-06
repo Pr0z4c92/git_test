@@ -24,7 +24,7 @@
 
     <form>
         <label for="item">Enter a new item:</label>
-        <input type="text" name="item" id="item">
+        <input type="text" name="item" id="item" >
         <button>Add item</button>
     </form>
 
@@ -32,24 +32,45 @@
     </ul>
 
     <script>
-        let i = undefined
         const listedItems = document.querySelector("ul");
-        const listItem = document.createElement("li");
-
+        const deleteList = document.createElement("li");
+        listedItems.appendChild(deleteList);
 
         const inputItem = document.querySelector("input");
+        
         const buttonItem = document.querySelector("button");
 
+
+        const deleteSpan = document.createElement("span");
+        const deleteButton = document.createElement("button");
+        deleteButton.classList.add('Delete')
+        deleteSpan.classList.add('Delete')
+        deleteSpan.value = ""
+        deleteButton.innerText = "Delete"
+        deleteList.appendChild(deleteButton)
+        deleteList.appendChild(deleteSpan)
+
+
+
         function additionalItems() {
-            if (true) {
-                listItem.classList.add("listItems")
-                listItem.innerText = `${inputItem.value}`;
-                listedItems.appendChild(listItem);
-                event.preventDefault();
-            }
+            const listItem = document.createElement("li");
+            listItem.classList.add("listItems")
+            listItem.innerText = `${inputItem.value}`;
+            listedItems.appendChild(listItem);
+            inputItem.value = "";
+            event.preventDefault();
         }
 
-        buttonItem.addEventListener("click", additionalItems);
+        function deleteItems() {
+            listedItems.removeChild(li);
+        }
+
+        buttonItem.addEventListener("click", additionalItems);{
+        }
+
+        deleteButton.addEventListener("dblclick", deleteItems); {
+        }
+
 // Continue by storing the current value of the input in a variable.
      </script>
 
